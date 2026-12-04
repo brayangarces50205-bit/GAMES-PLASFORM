@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://dlv1jsn1b7lfm"]
+
+[ext_resource type="Script" uid="uid://c7nnk1qlokiha" path="res://Scripts/zone_skill.gd" id="1_fy3po"]
+
+[node name="ZoneSkill" type="Area2D" unique_id=892285898]
+script = ExtResource("1_fy3po")
+
+[node name="Timer" type="Timer" parent="." unique_id=1180128152]
+wait_time = 0.6
+one_shot = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
