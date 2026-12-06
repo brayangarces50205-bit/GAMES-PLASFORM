@@ -520,12 +520,13 @@ tile_map_data = PackedByteArray("AADu//b/AAAAAAsAAADu//f/AAAAAAsAAADu//j/AAAAAAs
 tile_set = SubResource("TileSet_kddjp")
 
 [node name="Coins" type="Node2D" parent="." unique_id=2027089676]
+position = Vector2(-1, 5)
 
 [node name="Coin" parent="Coins" unique_id=261926865 instance=ExtResource("3_0ngjq")]
 position = Vector2(-220, 11)
 
-[node name="Coin2" parent="Coins" unique_id=64380144 instance=ExtResource("3_0ngjq")]
-position = Vector2(-380, 11)
+[node name="Cxoin2" parent="Coins" unique_id=64380144 instance=ExtResource("3_0ngjq")]
+position = Vector2(-440, 1)
 
 [node name="Coin3" parent="Coins" unique_id=182667465 instance=ExtResource("3_0ngjq")]
 position = Vector2(-394, -17)
