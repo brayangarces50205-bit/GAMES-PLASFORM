@@ -7,6 +7,10 @@
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_glow"]
 shader = ExtResource("3_glow")
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_halo"]
+shader = ExtResource("3_glow")
+shader_parameter/draw_halo = true
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_pdq0q"]
 atlas = ExtResource("2_v7riw")
 region = Rect2(0, 0, 16, 16)
@@ -106,6 +110,14 @@ radius = 4.1231055
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("1_0t63x")
+
+[node name="Halo" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_halo")
+offset_left = -11.0
+offset_top = -11.0
+offset_right = 11.0
+offset_bottom = 11.0
+mouse_filter = 2
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1800515593]
 material = SubResource("ShaderMaterial_glow")
