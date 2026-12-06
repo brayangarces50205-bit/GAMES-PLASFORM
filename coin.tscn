@@ -2,6 +2,10 @@
 
 [ext_resource type="Script" uid="uid://bv4oanr7yekm0" path="res://Scripts/coin.gd" id="1_0t63x"]
 [ext_resource type="Texture2D" uid="uid://chiq4p8vmtpli" path="res://sprites/coin.png" id="2_v7riw"]
+[ext_resource type="Shader" path="res://Scripts/coin_glow.gdshader" id="3_glow"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_glow"]
+shader = ExtResource("3_glow")
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_pdq0q"]
 atlas = ExtResource("2_v7riw")
@@ -99,9 +103,12 @@ animations = [{
 radius = 4.1231055
 
 [node name="Coin" type="Area2D" unique_id=261926865]
+collision_layer = 0
+collision_mask = 2
 script = ExtResource("1_0t63x")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1800515593]
+material = SubResource("ShaderMaterial_glow")
 sprite_frames = SubResource("SpriteFrames_u5bk5")
 autoplay = "default"
 frame = 1

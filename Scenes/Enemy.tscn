@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://jvkchx7t15cl"]
 
 [ext_resource type="Texture2D" uid="uid://d2ckse7peavhd" path="res://sprites/slime_green.png" id="1_m1htj"]
+[ext_resource type="Script" path="res://Scripts/enemy.gd" id="2_enemy"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_t4vig"]
 atlas = ExtResource("1_m1htj")
@@ -108,14 +109,34 @@ animations = [{
 size = Vector2(10, 12)
 
 [node name="Enemy" type="CharacterBody2D" unique_id=76387923]
+collision_layer = 4
+script = ExtResource("2_enemy")
 metadata/_edit_group_ = true
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=134938011]
 position = Vector2(0, -1)
 sprite_frames = SubResource("SpriteFrames_u5bk5")
-animation = &"atacar"
+animation = &"live"
 frame_progress = 0.38589236
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=356471125]
 position = Vector2(0, 4)
 shape = SubResource("RectangleShape2D_0ryvk")
+
+[node name="LeftRay" type="RayCast2D" parent="."]
+position = Vector2(0, 3)
+target_position = Vector2(-11, 0)
+
+[node name="RightRay" type="RayCast2D" parent="."]
+position = Vector2(0, 3)
+target_position = Vector2(11, 0)
+
+[node name="Contact" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Contact"]
+position = Vector2(0, 4)
+shape = SubResource("RectangleShape2D_0ryvk")
+
+[connection signal="body_entered" from="Contact" to="." method="_on_contact_body_entered"]

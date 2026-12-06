@@ -1,5 +1,9 @@
 [gd_scene format=3 uid="uid://tex73fw2ripc"]
 
+[ext_resource type="AudioStream" path="res://sounds/jump.wav" id="3_jump"]
+[ext_resource type="AudioStream" path="res://sounds/coin.wav" id="4_coin"]
+[ext_resource type="AudioStream" path="res://sounds/hurt.wav" id="5_hurt"]
+
 [ext_resource type="Script" uid="uid://demplt80k08uv" path="res://sprites/player.gd" id="1_cvnsp"]
 [ext_resource type="Texture2D" uid="uid://3pxnt1abl2ac" path="res://sprites/knight.png" id="1_v0iea"]
 
@@ -220,7 +224,11 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_6fqyi"]
 radius = 5.3851647
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_attack"]
+size = Vector2(8, 11)
+
 [node name="Player" type="CharacterBody2D" unique_id=1974714858]
+collision_layer = 2
 position = Vector2(2, 7)
 script = ExtResource("1_cvnsp")
 metadata/_edit_group_ = true
@@ -234,3 +242,23 @@ speed_scale = 2.0
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=12680144]
 position = Vector2(-1, 6)
 shape = SubResource("CircleShape2D_6fqyi")
+
+[node name="AttackCast" type="ShapeCast2D" parent="."]
+position = Vector2(0, 5)
+enabled = false
+shape = SubResource("RectangleShape2D_attack")
+target_position = Vector2(24, 0)
+collision_mask = 4
+
+[node name="JumpSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_jump")
+volume_db = -8.0
+
+[node name="CoinSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_coin")
+volume_db = -8.0
+max_polyphony = 3
+
+[node name="HurtSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_hurt")
+volume_db = -8.0
