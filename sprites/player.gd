@@ -52,24 +52,28 @@ func _physics_process(delta: float) -> void:
 		animated_sprite_2d.flip_h = direction < 0 
 		_facing = signf(direction)
 	
-	if not is_on_floor():
-		animated_sprite_2d.play("jump")
-	elif direction != 0:
-		animated_sprite_2d.play("Run")
-	else:
-		animated_sprite_2d.play("idle")
-
-
-
-
+	if not _is_attacking():
+		if not is_on_floor():
+			animated_sprite_2d.play("jump")
+		elif direction != 0:
+			animated_sprite_2d.play("Run")
+		else:
+			animated_sprite_2d.play("idle")
 
 
 	move_and_slide()
-	if Input.is_action_just_pressed("ATACAR"):
+	if Input.is_action_just_pressed("ATACAR") and not _is_attacking():
 		_attack()
 
 
+func _is_attacking() -> bool:
+	return animated_sprite_2d.animation == &"attack" and animated_sprite_2d.is_playing()
+
+
 func _attack() -> void:
+	# El golpe se muestra completo antes de volver a correr, saltar o quedar quieto.
+	animated_sprite_2d.play(&"attack", 0.5)
+	$AttackSound.play()
 	attack_cast.target_position.x = 24.0 * _facing
 	attack_cast.force_shapecast_update()
 	for index in attack_cast.get_collision_count():
